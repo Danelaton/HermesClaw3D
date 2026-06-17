@@ -1,14 +1,14 @@
 # HermesClaw3D
 
-**1 comando = oficina 3D para tus agentes Hermes.**
+**1 command = 3D office for your Hermes agents.**
 
-Integra [Hermes Desktop](https://hermes-agent.nousresearch.com) + [Claw3D](https://github.com/iamlukethedev/Claw3D) automáticamente. Sin configuraciones manuales, sin editar archivos, sin buscar puertos.
+Automatically integrates [Hermes Desktop](https://hermes-agent.nousresearch.com) + [Claw3D](https://github.com/iamlukethedev/Claw3D). No manual config, no editing files, no hunting for ports.
 
 ---
 
-## Instalación
+## Install
 
-### Windows (PowerShell como Administrador)
+### Windows (PowerShell as Administrator)
 
 ```powershell
 irm https://raw.githubusercontent.com/Danelaton/HermesClaw3D/main/install.ps1 | iex
@@ -20,68 +20,72 @@ irm https://raw.githubusercontent.com/Danelaton/HermesClaw3D/main/install.ps1 | 
 curl -fsSL https://raw.githubusercontent.com/Danelaton/HermesClaw3D/main/install.sh | bash
 ```
 
-### Qué hace el installer
+### What the installer does
 
-1. ✅ Verifica que tengas **Node.js ≥ 20**, **npm ≥ 10** y **Hermes Desktop**
-2. ✅ Activa el **API Server** de Hermes en `localhost:8642`
-3. ✅ Clona **Claw3D** y lo instala
-4. ✅ Configura el adapter para que hable con Hermes
-5. ✅ Crea accesos directos en tu escritorio: **Launch** y **Stop**
-6. ✅ Abre la oficina
+1. ✅ Verifies **Node.js >= 20**, **npm >= 10**, and **Hermes Desktop**
+2. ✅ Enables Hermes **API Server** on `localhost:8642`
+3. ✅ Clones **Claw3D** and installs dependencies
+4. ✅ Configures the adapter to talk to Hermes
+5. ✅ Creates desktop shortcuts: **Launch** and **Stop**
+6. ✅ Opens the office in your browser
 
 ---
 
-## Desinstalación
+## Uninstall
 
 ```powershell
 irm https://raw.githubusercontent.com/Danelaton/HermesClaw3D/main/uninstall.ps1 | iex
 ```
 
-Elimina Claw3D, sus archivos de estado y los accesos directos. Hermes Desktop queda intacto.
+Removes Claw3D, its state files, and desktop shortcuts. Hermes Desktop is left untouched.
 
 ---
 
-## Uso diario
+## Daily use
 
-| Acceso directo | Función |
+| Shortcut | What it does |
 |---|---|
-| **Claw3D-Launcher** | Inicia todo y abre la oficina en tu navegador |
-| **Claw3D-Stop** | Cierra la oficina, apaga servicios. Hermes sigue funcionando |
+| **Claw3D-Launcher** | Starts everything and opens the office in your browser |
+| **Claw3D-Stop** | Closes the office, stops services. Hermes keeps running |
 
 ---
 
-## Requisitos
+## Requirements
 
-- [Hermes Desktop](https://hermes-agent.nousresearch.com) instalado y funcionando
-- Node.js ≥ 20
-- npm ≥ 10
+- [Hermes Desktop](https://hermes-agent.nousresearch.com) installed and working
+- Node.js >= 20
+- npm >= 10
 - Git
-- Windows 10+ o macOS
+- Windows 10+ or macOS
 
 ---
 
-## Arquitectura
+## Architecture
 
 ```
 Claw3D UI (:3000) → Gateway Proxy → Hermes Adapter (:18789) → Hermes API (:8642)
 ```
 
-Hermes Desktop no se modifica. Claw3D corre como capa independiente.
+Hermes Desktop is never modified. Claw3D runs as an independent layer.
 
 ---
 
-## Para agentes Hermes
+## For Hermes agents
 
-Si sos un agente Hermes y necesitás instalar Claw3D, cargá la skill:
+If you're a Hermes agent and need to install Claw3D, load the skill:
 
 ```
 skill_view(name='hermes-claw3d-install')
 ```
 
-O simplemente ejecutá el installer de arriba.
+Or just run the installer above.
 
 ---
 
 ## Repo
 
 https://github.com/Danelaton/HermesClaw3D
+
+---
+
+[Español](README.es.md)
