@@ -11,13 +11,13 @@ Automatically integrates [Hermes Desktop](https://hermes-agent.nousresearch.com)
 ### Windows (PowerShell as Administrator)
 
 ```powershell
-irm https://raw.githubusercontent.com/Danelaton/HermesClaw3D/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Danelaton/HermesClaw3D/master/install.ps1 | iex
 ```
 
 ### Mac / Linux
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Danelaton/HermesClaw3D/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Danelaton/HermesClaw3D/master/install.sh | bash
 ```
 
 ### What the installer does
@@ -34,7 +34,7 @@ curl -fsSL https://raw.githubusercontent.com/Danelaton/HermesClaw3D/main/install
 ## Uninstall
 
 ```powershell
-irm https://raw.githubusercontent.com/Danelaton/HermesClaw3D/main/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/Danelaton/HermesClaw3D/master/uninstall.ps1 | iex
 ```
 
 Removes Claw3D, its state files, and desktop shortcuts. Hermes Desktop is left untouched.
