@@ -62,11 +62,48 @@ Removes Claw3D, its state files, and desktop shortcuts. Hermes Desktop is left u
 
 ## Architecture
 
-```
-Claw3D UI (:3000) → Gateway Proxy → Hermes Adapter (:18789) → Hermes API (:8642)
+```mermaid
+graph LR
+    A[Browser<br/>:3000] -->|WebSocket| B[Gateway Proxy<br/>:3000/api/gateway/ws]
+    B -->|WebSocket| C[Hermes Adapter<br/>:18789]
+    C -->|HTTP OpenAI| D[Hermes API<br/>:8642]
+
+    style A fill:#8b5cf6,color:#fff
+    style B fill:#3b82f6,color:#fff
+    style C fill:#f59e0b,color:#000
+    style D fill:#22c55e,color:#000
 ```
 
 Hermes Desktop is never modified. Claw3D runs as an independent layer.
+
+### Install flow
+
+```mermaid
+graph TD
+    A[1 command] --> B[Check Node.js<br/>Git + Hermes]
+    B --> C[Enable API Server<br/>port 8642]
+    C --> D[Clone Claw3D<br/>npm install]
+    D --> E[Configure<br/>.env]
+    E --> F[Deploy scripts<br/>+ shortcuts]
+    F --> G[Start services<br/>+ open office]
+
+    style A fill:#8b5cf6,color:#fff
+    style G fill:#22c55e,color:#000
+```
+
+### Daily use
+
+```mermaid
+graph LR
+    L[Launch] -->|starts| O[Office 3D]
+    O -->|work| W[Agents working]
+    W -->|done| S[Stop]
+    S -->|cleans| L
+
+    style L fill:#22c55e,color:#000
+    style O fill:#8b5cf6,color:#fff
+    style S fill:#ef4444,color:#fff
+```
 
 ---
 
