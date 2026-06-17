@@ -76,6 +76,32 @@ graph LR
 
 Hermes Desktop is never modified. Claw3D runs as an independent layer.
 
+### Hermes + Claw3D interaction
+
+```mermaid
+graph TB
+    U[User] -->|chat| HD[Hermes Desktop<br/>GUI App]
+    U -->|sees agents| C3D[Claw3D<br/>3D Office :3000]
+
+    HD -->|controls| API[Hermes API Server<br/>:8642]
+    C3D -->|WebSocket| ADPT[Hermes Adapter<br/>:18789]
+    ADPT -->|HTTP| API
+
+    API -->|spawns| AGT[AI Agents]
+    AGT -->|appear in| C3D
+
+    API -->|connects| GW[Gateway<br/>Telegram / Discord]
+    GW -->|remote access| U
+
+    style U fill:#8b5cf6,color:#fff
+    style HD fill:#3b82f6,color:#fff
+    style C3D fill:#f59e0b,color:#000
+    style API fill:#22c55e,color:#000
+    style ADPT fill:#ef4444,color:#fff
+    style AGT fill:#06b6d4,color:#000
+    style GW fill:#84cc16,color:#000
+```
+
 ### Install flow
 
 ```mermaid
